@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d12">
+  <title>Anime de luta · CENA</title>
+  <link rel="stylesheet" href="/static/anime/anime.css">
+  <link rel="stylesheet" href="/static/anime/manga.css">
+  <link rel="stylesheet" href="/static/anime/referencias.css">
+  <script src="/static/comum.js" defer></script>
+  <script src="/static/anime/quadros.js" defer></script>
+  <script src="/static/anime/direcao.js" defer></script>
+  <script src="/static/anime/imagens.js" defer></script>
+  <script src="/static/anime/referencias.js" defer></script>
+  <script src="/static/anime/anime.js" defer></script>
+  <script src="/static/anime/manga.js" defer></script>
+</head>
+<body>
+  <svg class="simbolos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-raio" viewBox="0 0 24 24"><path d="M14.5 2 4 14h7l-1.5 8L20 10h-7z"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-3v10l-6-3z"/></symbol>
+    <symbol id="i-historico" viewBox="0 0 24 24"><path d="M3 4v5h5M3.5 9a9 9 0 1 1-.2 5M12 7v5l3 2"/></symbol>
+    <symbol id="i-carteira" viewBox="0 0 24 24"><path d="M20 10V8a2 2 0 0 0-2-2H5a2 2 0 0 1 0-4h12v4M3 4v14a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-2"/><path d="M21 10h-4a3 3 0 0 0 0 6h4z"/></symbol>
+    <symbol id="i-texto" viewBox="0 0 24 24"><path d="M4 7V4h16v3M12 4v16M8 20h8"/></symbol>
+    <symbol id="i-imagem" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-brilho" viewBox="0 0 24 24"><path d="m10 4 2.4 6.6L19 13l-6.6 2.4L10 22l-2.4-6.6L1 13l6.6-2.4zM19 1v6m-3-3h6"/></symbol>
+    <symbol id="i-caneta" viewBox="0 0 24 24"><path d="m15 5 4 4M4 16 17 3a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1z"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-cima" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-expandir" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></symbol>
+    <symbol id="i-quadros" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5m10 0h5M2 15h5m10 0h5"/></symbol>
+    <symbol id="i-ver" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-formato" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 11V9h3m9 4v2h-3"/></symbol>
+    <symbol id="i-ritmo" viewBox="0 0 24 24"><path d="M3.5 18a10 10 0 1 1 17 0zM12 14l5-6M6 12l1 .5M9 7l.7 1M13 6v1"/></symbol>
+    <symbol id="i-traco" viewBox="0 0 24 24"><path d="M9 13 19 3a1.8 1.8 0 0 1 2 2L11 16M9 13c-6-1-3 5-7 7 5 1 10 0 9-4z"/></symbol>
+    <symbol id="i-hd" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="3"/><path d="M6 9v6M10 9v6M6 12h4M14 9v6h1a3 3 0 0 0 0-6z"/></symbol>
+    <symbol id="i-efeito" viewBox="0 0 24 24"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/></symbol>
+    <symbol id="i-inverter" viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></symbol>
+    <symbol id="i-paisagem" viewBox="0 0 24 24"><path d="m2 19 7-13 7 13H2Zm11-6 3-5 6 11h-6M6 12l3 2 3-2"/></symbol>
+    <symbol id="i-recorte" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/></symbol>
+  </svg>
+
+  <header class="topo">
+    <a class="marca" href="/" aria-label="CENA, voltar ao estúdio"><span aria-hidden="true"></span>CENA</a>
+    <nav aria-label="Áreas da CENA">
+      <a href="/"><svg aria-hidden="true"><use href="#i-video"/></svg>Estúdio</a>
+      <a href="/anime" aria-current="page"><svg aria-hidden="true"><use href="#i-raio"/></svg>Anime</a>
+    </nav>
+    <div class="conta">
+      <span id="simulado" hidden>Simulado</span>
+      <button id="saldo" class="saldo" type="button" title="Saldo do site que você digitou, menos o que a CENA gerou depois. Clique para atualizar.">
+        <svg aria-hidden="true"><use href="#i-carteira"/></svg><span>Saldo</span><strong id="saldo-valor">—</strong>
+      </button>
+      <button id="historico" class="secundario"><svg aria-hidden="true"><use href="#i-historico"/></svg>Histórico</button>
+    </div>
+  </header>
+  <p id="faixa-simulado" role="status" hidden><strong>MODO DE TESTE</strong> · O Kling não é chamado e o resultado é sempre um vídeo de barras coloridas. Para gerar de verdade, <a href="http://localhost:8765/anime">abra a CENA real</a>. Se este aviso aparecer lá também, falta a chave no <code>.env.local</code>.</p>
+  <p id="conexao" class="aviso" role="alert" hidden></p>
+
+  <main>
+    <section class="editor" aria-labelledby="titulo">
+      <div class="linha abertura">
+        <h1 id="titulo">Anime de luta</h1>
+        <span class="modelo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="5" ry="10" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="5" ry="10" transform="rotate(-45 12 12)"/></svg>
+          Kling 4.5 Preview
+        </span>
+      </div>
+      <div class="modos" role="group" aria-label="Origem do vídeo">
+        <button id="modo-texto" aria-pressed="false"><svg aria-hidden="true"><use href="#i-texto"/></svg>Texto para vídeo</button>
+        <button id="modo-imagem" aria-pressed="true"><svg aria-hidden="true"><use href="#i-imagem"/></svg>Imagem para vídeo</button>
+      </div>
+      <div id="quadro-inicial">
+        <div class="linha">
+          <strong>Quadros da cena</strong>
+          <button class="link" id="inverter" hidden><svg aria-hidden="true"><use href="#i-inverter"/></svg>Inverter</button>
+          <button class="link" id="usar-arte">Usar exemplo</button>
+        </div>
+        <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" id="arquivo" multiple hidden>
+        <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" id="arquivo-final" hidden>
+        <div class="pontas">
+          <div class="ponta">
+            <div class="envio" id="envio">
+              <button id="escolher-imagem" aria-label="Escolher imagem inicial">
+                <svg aria-hidden="true"><use href="#i-cima"/></svg>
+                <img id="miniatura" alt="" hidden>
+                <span id="nome-imagem">Início</span>
+              </button>
+              <button id="remover-imagem" class="icone remover-arquivo" aria-label="Remover imagem inicial" hidden><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+            </div>
+            <button type="button" class="link enquadrar" id="recorte" aria-label="Enquadrar imagem inicial em 16:9" hidden>
+              <svg aria-hidden="true"><use href="#i-recorte"/></svg>Enquadrar 16:9
+            </button>
+          </div>
+          <div class="ponta">
+            <div class="envio" id="envio-final">
+              <button id="escolher-final" aria-label="Escolher imagem final">
+                <svg aria-hidden="true"><use href="#i-cima"/></svg>
+                <img id="miniatura-final" alt="" hidden>
+                <span id="nome-final">Fim · opcional</span>
+              </button>
+              <button id="remover-final" class="icone remover-arquivo" aria-label="Remover imagem final" hidden><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+            </div>
+            <button type="button" class="link enquadrar" id="recorte-final" aria-label="Enquadrar imagem final em 16:9" hidden>
+              <svg aria-hidden="true"><use href="#i-recorte"/></svg>Enquadrar 16:9
+            </button>
+          </div>
+        </div>
+        <p id="dica-imagens" class="ajuda" role="status">Arraste uma imagem por vez ou escolha as duas juntas.</p>
+        <p id="aviso-imagens" class="aviso" role="status" hidden></p>
+      </div>
+      <section id="referencias" aria-labelledby="titulo-refs">
+        <div class="linha">
+          <h2 id="titulo-refs">Páginas de referência</h2>
+          <span class="ref-local">Só nesta aba</span>
+        </div>
+        <input type="file" id="ref-arquivos" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+        <div class="ref-faixa">
+          <div id="ref-miniaturas" hidden></div>
+          <button id="ref-adicionar" aria-label="Adicionar páginas de referência">
+            <svg aria-hidden="true"><use href="#i-mais"/></svg><span>Adicionar ou arrastar páginas</span>
+          </button>
+        </div>
+        <div id="ref-acoes" class="linha" hidden>
+          <button id="ref-ver" class="link"><svg aria-hidden="true"><use href="#i-ver"/></svg>Ver páginas</button>
+          <button id="ref-site" class="link">Usar no site do Kling</button>
+        </div>
+        <p class="ajuda" id="ref-status" role="status">Consulte os desenhos enquanto escreve. Estas páginas ficam fora do envio da CENA.</p>
+        <p id="ref-erro" class="aviso" role="alert" hidden></p>
+      </section>
+      <div class="roteiro">
+        <div class="linha titulo-roteiro">
+          <label for="roteiro">Meu prompt <span id="opcional">· opcional</span></label>
+          <button class="link" id="exemplo"><svg aria-hidden="true"><use href="#i-brilho"/></svg>Exemplo</button>
+          <button class="link" id="ampliar"><svg aria-hidden="true"><use href="#i-expandir"/></svg>Ampliar</button>
+        </div>
+        <div class="texto">
+          <textarea id="roteiro" rows="6" spellcheck="true" placeholder="Escreva sua cena de luta…"></textarea>
+          <div class="linha">
+            <button id="ver-prompt" class="link"><svg aria-hidden="true"><use href="#i-ver"/></svg>Ver prompt</button>
+            <span id="contagem"></span>
+            <button id="limpar" class="link discreto">Limpar</button>
+          </div>
+        </div>
+        <div class="linha resumo-prompt">
+          <span id="partes-prompt" role="status"></span>
+          <button class="link" id="ir-direcao">Ajustar direção</button>
+          <button class="link" id="so-meu" hidden>Só meu prompt</button>
+        </div>
+        <p class="aviso" id="aviso-marcas" hidden></p>
+      </div>
+      <div class="saida">
+        <div class="linha">
+          <label for="duracao">Duração</label>
+          <button id="longa" class="link" title="Ajustar duração e qualidade sem enviar">45 s · 1080p</button>
+          <span class="segundos"><input type="number" id="segundos" min="3" max="45" step="1" value="10" aria-label="Duração em segundos"> s</span>
+        </div>
+        <input type="range" id="duracao" min="3" max="45" value="10" step="1">
+        <div class="linha marcas"><span>3s</span><span>45s</span></div>
+        <div class="pares">
+          <label>Formato
+            <span class="selecao">
+              <svg aria-hidden="true"><use href="#i-formato"/></svg>
+              <select id="proporcao">
+                <option>16:9</option><option>9:16</option><option>1:1</option>
+                <option>21:9</option><option>4:3</option><option>3:4</option>
+              </select>
+              <span class="herdado" id="formato-imagem" hidden>Da imagem</span>
+            </span>
+          </label>
+          <label>Qualidade
+            <span class="selecao">
+              <svg aria-hidden="true"><use href="#i-hd"/></svg>
+              <select id="qualidade">
+                <option value="1080p">1080p</option>
+                <option value="480p">480p · Rascunho</option>
+              </select>
+            </span>
+          </label>
+        </div>
+      </div>
+      <div class="geracao">
+        <p class="aviso" role="alert" id="erro-editor" hidden></p>
+        <p class="aviso" id="limites" hidden></p>
+        <p id="aviso-envio" class="ajuda" hidden></p>
+        <button id="gerar" class="primario" disabled>
+          <svg aria-hidden="true"><use href="#i-brilho"/></svg>
+          <span id="acao-gerar">Consultar preço</span><span id="preco">—</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="palco" aria-label="Cena e coreografia">
+      <div class="linha cabecalho-palco">
+        <h2 id="titulo-previa">Prévia da cena</h2>
+        <button class="secundario" id="abrir-manga"><svg aria-hidden="true"><use href="#i-quadros"/></svg>Importar mangá</button>
+        <button class="link" id="voltar" hidden>Voltar ao storyboard</button>
+        <a class="link" id="baixar" download hidden><svg aria-hidden="true"><use href="#i-baixar"/></svg>Baixar MP4</a>
+      </div>
+      <div class="tela" id="tela">
+        <div id="previa">
+          <img src="/static/anime/duelo.webp" id="capa" alt="Dois lutadores de anime se enfrentam em um terraço sob a chuva, entre raios violetas e faíscas laranja.">
+          <div id="ilustracao" class="quadro" hidden></div>
+          <span id="legenda">Storyboard de exemplo</span>
+          <div id="alternar-ponta" hidden role="group" aria-label="Conferir imagens">
+            <button id="ver-inicio" aria-pressed="true">Início</button>
+            <button id="ver-fim" aria-pressed="false">Fim</button>
+          </div>
+          <div class="rodape-previa">
+            <p id="acao-previa" hidden></p>
+            <div class="reprodutor">
+              <button class="icone" id="reproduzir" aria-label="Reproduzir storyboard" title="Reproduzir storyboard">
+                <svg aria-hidden="true"><use href="#i-play"/></svg>
+              </button>
+              <span id="tempo">0:00 / 0:10</span>
+              <input type="range" id="posicao" aria-label="Posição no storyboard" min="0" step="0.01" max="10" value="0">
+              <button class="icone" id="expandir" aria-label="Tela cheia" title="Tela cheia">
+                <svg aria-hidden="true"><use href="#i-expandir"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <video id="video" controls playsinline preload="metadata" hidden></video>
+        <div id="andamento" role="status" hidden>
+          <strong id="situacao"></strong>
+          <p id="detalhe"></p>
+          <button id="cancelar-fila" class="secundario" hidden>Cancelar na fila</button>
+        </div>
+      </div>
+      <section class="direcao" aria-labelledby="titulo-direcao">
+        <div class="linha cabecalho-direcao">
+          <h2 id="titulo-direcao"><svg aria-hidden="true"><use href="#i-video"/></svg>Direção de luta</h2>
+          <button class="secundario" id="cinema" title="Usar o conjunto de anime 2D + 3D, câmera flutuante, chute ascendente e devastação"><svg aria-hidden="true"><use href="#i-brilho"/></svg>Luta de cinema</button>
+          <label class="interruptor">Incluir no prompt
+            <input type="checkbox" role="switch" aria-label="Incluir direção de luta no prompt" id="dirigir"><span></span>
+          </label>
+        </div>
+        <fieldset class="pares" id="controles-direcao" aria-label="Direção de luta">
+          <label>Estilo
+            <span class="selecao">
+              <svg aria-hidden="true"><use href="#i-traco"/></svg>
+              <select id="estilo"></select>
+            </span>
+          </label>
+          <label>Câmera
+            <span class="selecao">
+              <svg aria-hidden="true"><use href="#i-video"/></svg>
+              <select id="camera"></select>
+            </span>
+          </label>
+          <label>Combate
+            <span class="selecao">
+              <svg aria-hidden="true"><use href="#i-raio"/></svg>
+              <select id="golpes"></select>
+            </span>
+          </label>
+          <label>Ritmo
+            <span class="selecao">
+              <svg aria-hidden="true"><use href="#i-ritmo"/></svg>
+              <select id="ritmo"></select>
+            </span>
+          </label>
+          <label>Cenário
+            <span class="selecao">
+              <svg aria-hidden="true"><use href="#i-paisagem"/></svg>
+              <select id="cenario"></select>
+            </span>
+          </label>
+          <label>Efeitos
+            <span class="selecao">
+              <svg aria-hidden="true"><use href="#i-efeito"/></svg>
+              <select id="efeito"></select>
+            </span>
+          </label>
+        </fieldset>
+        <div class="linha rodape-direcao">
+          <span id="ajuda-direcao" class="ajuda"></span>
+          <button class="link" id="zerar-direcao">Limpar ajustes</button>
+          <label><input type="checkbox" id="sem-sangue">Sem sangue</label>
+        </div>
+      </section>
+      <div class="linha cabecalho-etapas">
+        <h2><svg aria-hidden="true"><use href="#i-quadros"/></svg>Coreografia</h2>
+        <label class="interruptor">Incluir no prompt
+          <input type="checkbox" role="switch" aria-label="Incluir coreografia no prompt" id="incluir"><span></span>
+        </label>
+        <button class="secundario" id="nova-etapa"><svg aria-hidden="true"><use href="#i-mais"/></svg>Etapa</button>
+      </div>
+      <div id="etapas"></div>
+      <p id="nota-manga" hidden></p>
+    </section>
+  </main>
+
+  <dialog id="ampliado" aria-labelledby="titulo-ampliado">
+    <div class="linha">
+      <h2 id="titulo-ampliado">Meu prompt</h2>
+      <button class="icone" data-fechar aria-label="Fechar editor de texto"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+    </div>
+    <p id="nota-juntar" class="ajuda" hidden>Ao aplicar, este texto substitui o prompt e desativa as adições para evitar duplicatas.</p>
+    <div class="texto-com-paginas">
+      <section id="ref-leitor" aria-label="Consultar páginas" hidden>
+        <div class="linha ref-barra">
+          <button class="icone" id="ref-anterior" aria-label="Página anterior">‹</button>
+          <select id="ref-lista" aria-label="Página em consulta"></select>
+          <button class="icone" id="ref-proxima" aria-label="Próxima página">›</button>
+          <button class="link" id="ref-zoom" aria-pressed="false">Ver largura</button>
+        </div>
+        <div id="ref-folha" tabindex="0" aria-label="Página ampliada">
+          <img id="ref-imagem" alt="">
+        </div>
+        <div class="linha ref-ferramentas">
+          <button id="ref-esquerda" class="link" aria-label="Mover página uma posição para trás">← Mover</button>
+          <button id="ref-direita" class="link" aria-label="Mover página uma posição para frente">Mover →</button>
+          <button id="ref-remover" class="link remover">Remover</button>
+        </div>
+      </section>
+      <div class="ref-escrita">
+        <p id="ref-explicacao" class="ajuda" hidden>As páginas servem para consulta local. Escreva as ações que o Kling deve seguir.</p>
+        <textarea id="roteiro-grande" aria-label="Editar meu prompt" placeholder="Descreva a sequência de movimentos…" spellcheck="true"></textarea>
+      </div>
+    </div>
+    <div class="linha acoes">
+      <button class="secundario" data-fechar>Cancelar texto</button>
+      <button class="primario" id="aplicar-texto">Aplicar texto</button>
+    </div>
+  </dialog>
+
+  <dialog id="ref-externo" aria-labelledby="titulo-externo">
+    <div class="linha">
+      <h2 id="titulo-externo">Referências visuais no Kling 4.5</h2>
+      <button class="icone" data-fechar aria-label="Fechar instruções"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+    </div>
+    <p>O modo <strong>Reference</strong> do site aceita até seis imagens. O site usa créditos separados do saldo em dólares da CENA.</p>
+    <p>Selecione as páginas na ordem da luta. Copie o roteiro, abra o site e anexe lá os mesmos arquivos. Associe cada menção com <strong>@</strong> à imagem correspondente. Confira o preço antes de gerar.</p>
+    <div id="ref-selecao"></div>
+    <p class="ajuda" id="ref-total" role="status"></p>
+    <textarea id="ref-roteiro" aria-label="Roteiro para o site" rows="5" readonly></textarea>
+    <div class="linha acoes">
+      <button id="ref-copiar" class="secundario">Copiar roteiro</button>
+      <a class="primario" href="https://higgsfield.ai/ai/video?model=kling_4_5_preview" rel="noopener noreferrer" target="_blank">Abrir site ↗</a>
+    </div>
+    <p class="ajuda">Abrir o site não envia arquivos, não transfere o texto e não inicia uma geração.</p>
+  </dialog>
+
+  <dialog id="enquadramento" aria-labelledby="titulo-corte">
+    <div class="linha">
+      <h2 id="titulo-corte">Enquadrar em 16:9</h2>
+      <button class="icone" data-fechar aria-label="Fechar enquadramento"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+    </div>
+    <p class="ajuda">Arraste a imagem ou use as setas. Para mangá, aproxime até isolar um quadro sem bordas ou balões. Só o trecho visível entra na cena. O original fica intacto.</p>
+    <canvas id="area-corte" width="960" height="540" tabindex="0" aria-label="Enquadramento. Use as setas para mover a imagem."></canvas>
+    <div class="linha">
+      <label for="zoom-corte">Zoom</label>
+      <input id="zoom-corte" type="range" min="1" max="8" step="0.01" value="1">
+      <output id="tamanho-corte" for="zoom-corte"></output>
+    </div>
+    <p class="aviso" id="erro-corte" role="alert" hidden></p>
+    <div class="linha acoes">
+      <button class="link" id="original">Usar original</button>
+      <button class="primario" id="aplicar-corte">Aplicar recorte</button>
+    </div>
+  </dialog>
+
+  <dialog id="manga" aria-labelledby="titulo-manga">
+    <div class="linha m-cabecalho">
+      <h2 id="titulo-manga"><svg aria-hidden="true"><use href="#i-quadros"/></svg>Mangá para anime</h2>
+      <span class="m-local">Edição local</span>
+      <button id="m-fechar" class="icone" aria-label="Fechar editor de mangá"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+    </div>
+    <input id="m-arquivos" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+    <section id="m-vazio">
+      <div class="m-convite">
+        <h3>Monte a luta quadro a quadro</h3>
+        <p>Selecione as páginas juntas. Revise os recortes e descreva os movimentos para criar um roteiro de até 45 segundos.</p>
+        <button id="m-importar" class="primario"><svg aria-hidden="true"><use href="#i-cima"/></svg>Selecionar páginas</button>
+        <span>Ou arraste arquivos JPG, PNG ou WebP aqui</span>
+      </div>
+      <button id="m-exemplo">
+        <img src="/static/anime/coreografia.webp" alt="Exemplo com quatro quadros de um duelo no terraço">
+        <span>Experimentar com o duelo de exemplo →</span>
+      </button>
+    </section>
+    <section id="m-painel" hidden>
+      <div class="m-origem">
+        <div class="m-linha">
+          <select id="m-paginas" aria-label="Página exibida"></select>
+          <button id="m-adicionar" class="secundario"><svg aria-hidden="true"><use href="#i-mais"/></svg>Páginas</button>
+          <button id="m-retirar" class="link remover">Excluir página</button>
+        </div>
+        <div class="m-folha">
+          <canvas id="m-pagina" aria-label="Página com recortes numerados. Arraste sobre a página para criar um quadro."></canvas>
+        </div>
+        <p class="m-dica">Arraste para desenhar um recorte. Toque num número para localizar a ação. Confira páginas com divisões diagonais.</p>
+        <div class="m-linha m-ajustes">
+          <select id="m-sentido" aria-label="Sentido da detecção">
+            <option value="rtl">Direita → esquerda</option>
+            <option value="ltr">Esquerda → direita</option>
+          </select>
+          <button id="m-detectar" class="link">Redetectar</button>
+          <button id="m-zerar" class="link discreto">Limpar recortes</button>
+        </div>
+      </div>
+      <div class="m-sequencia">
+        <div class="m-linha">
+          <h3 id="m-contagem">Quadros</h3>
+          <button class="link" id="m-assistente">Ações em lote</button>
+          <label class="m-segundos"><input type="number" id="m-duracao" min="3" max="45" value="45" required aria-label="Duração total em segundos"> s</label>
+        </div>
+        <p id="m-ajuda">Descreva o que acontece em cada quadro. Use as setas para mudar a ordem de leitura.</p>
+        <div id="m-quadros"></div>
+        <label class="m-usar-final"><input type="checkbox" id="m-final" checked>Usar o último recorte como imagem final</label>
+      </div>
+    </section>
+    <p class="aviso" id="m-erro" role="alert" hidden></p>
+    <div class="m-rodape">
+      <p id="m-aviso">Nesta tela, a CENA envia o primeiro recorte, o último opcional e as ações intermediárias por escrito.</p>
+      <button class="secundario" id="m-so-refs" hidden>Só referências</button>
+      <button id="m-aplicar" class="primario" hidden>Montar cena</button>
+    </div>
+  </dialog>
+
+  <dialog id="m-lote" aria-labelledby="m-titulo-lote">
+    <div class="linha">
+      <h2 id="m-titulo-lote">Ações em lote</h2>
+      <button class="icone" data-fechar aria-label="Fechar ações em lote"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+    </div>
+    <p>Escreva uma ação por linha. Para pedir ajuda a uma IA visual, baixe os recortes numerados e compartilhe o guia por conta própria. Confira as descrições antes de aplicar.</p>
+    <div class="m-linha">
+      <button class="secundario" id="m-guia"><svg aria-hidden="true"><use href="#i-baixar"/></svg>Baixar guia</button>
+      <button class="link" id="m-instrucoes">Copiar instruções</button>
+    </div>
+    <p id="m-ia-nota"></p>
+    <button class="link" id="m-ia" hidden>Descrever com a IA local do navegador</button>
+    <button class="link" id="m-restaurar" hidden>Trazer ações salvas no editor</button>
+    <label id="m-rotulo-lote" for="m-textos">Ações na ordem de leitura</label>
+    <textarea id="m-textos" rows="8" placeholder="1. A lutadora se abaixa e evita o golpe.&#10;2. Ela gira o corpo e acerta um chute lateral."></textarea>
+    <p class="aviso" id="m-erro-lote" role="alert" hidden></p>
+    <div class="linha acoes">
+      <button class="secundario" data-fechar>Voltar</button>
+      <button class="primario" id="m-usar-textos">Aplicar ações</button>
+    </div>
+  </dialog>
+
+  <template id="icone-editar"><svg aria-hidden="true"><use href="#i-caneta"/></svg></template>
+  <dialog id="editar" aria-labelledby="titulo-editar">
+    <form id="form-etapa">
+      <div class="linha">
+        <h2 id="titulo-editar">Editar etapa</h2>
+        <button type="button" class="icone" data-fechar aria-label="Fechar"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+      </div>
+      <label>Nome da etapa<input id="nome-etapa" type="text" maxlength="48" required></label>
+      <label>Ação<textarea id="acao-etapa" rows="4" required placeholder="Diga o que os lutadores fazem neste momento."></textarea></label>
+      <div class="pares">
+        <label>Posição<span class="selecao"><select id="ordem-etapa"></select></span></label>
+        <label>Tempo em cena<span class="selecao"><select id="peso-etapa">
+          <option value="1">Breve</option><option value="2">Normal</option><option value="3">Longo</option>
+        </select></span></label>
+      </div>
+      <div class="linha acoes">
+        <button type="button" class="link remover" id="excluir">Remover etapa</button>
+        <button class="primario" type="submit">Salvar etapa</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="revisao" aria-labelledby="titulo-revisao">
+    <div class="linha">
+      <h2 id="titulo-revisao">Prompt do Kling</h2>
+      <button class="icone" data-fechar aria-label="Fechar"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+    </div>
+    <div id="rever-imagens" hidden></div>
+    <p id="ref-revisao" class="ajuda" hidden></p>
+    <p class="aviso" id="alerta-revisao" hidden></p>
+    <div id="cotacao" hidden>
+      <dl id="resumo"></dl>
+      <p id="fonte"></p>
+      <p class="aviso" id="bloqueio" hidden></p>
+    </div>
+    <pre id="prompt"></pre>
+    <div class="linha acoes">
+      <button class="secundario" id="copiar">Copiar prompt</button>
+      <button class="primario" id="juntar" hidden>Editar tudo como texto</button>
+      <button class="primario" id="confirmar" hidden>Confirmar</button>
+    </div>
+    <p class="aviso" id="erro-modal" role="alert" hidden></p>
+  </dialog>
+
+  <dialog id="lista" aria-labelledby="titulo-lista">
+    <div class="linha">
+      <h2 id="titulo-lista">Histórico de anime</h2>
+      <button class="icone" data-fechar aria-label="Fechar"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+    </div>
+    <p id="gastos"></p>
+    <div id="registros"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

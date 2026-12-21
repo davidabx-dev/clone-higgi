@@ -1,0 +1,6 @@
+.env.local
+dados/
+saidas/
+dados-simulado/
+saidas-simulado/
+__pycache__/

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CENA · estúdio de vídeo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+  <div class="faixa-versao" id="faixa-versao" hidden>
+    A janela preta da CENA está com uma versão antiga. Feche a janela preta, abra o <code>INICIAR.bat</code> de novo e aperte Ctrl+F5 aqui.
+  </div>
+  <div class="faixa-simulado" id="faixa-simulado" hidden>
+    MODO SIMULADO · nada é enviado e nada é cobrado. Para usar de verdade, cole sua chave no arquivo
+    <code>.env.local</code> e abra a CENA de novo.
+  </div>
+
+  <header class="topo">
+    <div class="areas-cena">
+      <div class="marca">CENA</div>
+      <a class="acesso-anime" href="/anime" title="Estúdio de anime com Kling 4.5 Preview">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 1 3 14h7l-1 9L21 9h-8z"/></svg>
+        Anime
+      </a>
+    </div>
+    <div class="chip-modelo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg>
+      <span id="chip-modelo">Seedance 2.5</span>
+    </div>
+    <div class="topo-dir">
+      <button class="pilula" id="topo-saldo-botao" type="button" title="Saldo do site que você digitou, menos o que a CENA gerou depois. Clique para atualizar.">Saldo <strong class="mono" id="topo-saldo">—</strong></button>
+      <div class="pilula suave">Gasto hoje <strong class="mono" id="topo-gasto">—</strong></div>
+    </div>
+  </header>
+
+  <main class="grade">
+    <section class="painel comando" aria-label="Comando">
+      <h2 class="titulo">COMANDO</h2>
+      <div class="abas" id="abas" role="tablist">
+        <button role="tab" data-modo="imagem">Animar imagem</button>
+        <button role="tab" data-modo="referencias">Referências</button>
+        <button role="tab" data-modo="continuar">Continuar vídeo</button>
+        <button role="tab" data-modo="genjutsu">Genjutsu</button>
+        <button role="tab" data-modo="texto">Só texto</button>
+      </div>
+      <p class="dica" id="dica-modo"></p>
+
+      <div class="versao" id="campo-versao" hidden>
+        <span class="muted pequeno">Versão</span>
+        <div class="segmentos" id="versao-botoes">
+          <button data-valor="light">Light · mais barato</button><button data-valor="normal">Normal</button>
+        </div>
+      </div>
+
+      <div class="slots" id="slots"></div>
+
+      <div class="campo">
+        <div class="rotulo-linha"><label for="roteiro">Roteiro da cena</label><span class="muted pequeno" id="roteiro-obrig"></span></div>
+        <textarea id="roteiro" rows="4" spellcheck="false" placeholder="0–5s: os dois se encaram na chuva&#10;5–10s: bloqueio e chute giratório&#10;10–15s: câmera lenta, volta para a guarda"></textarea>
+        <div class="linha-opcoes">
+          <label class="mini">Estilo
+            <select id="estilo">
+              <option value="hollywood">Hollywood</option>
+              <option value="wuxia">Cinema chinês</option>
+              <option value="japones">Cinema japonês</option>
+              <option value="anime">Anime</option>
+              <option value="nenhum">Nenhum</option>
+            </select>
+          </label>
+          <label class="mini check"><input type="checkbox" id="sem-sangue" checked> Sem sangue</label>
+        </div>
+        <details class="prompt-previa">
+          <summary>Prompt que vai para a IA</summary>
+          <pre id="prompt-previa">—</pre>
+        </details>
+        <p class="dica-pequena">Dica: escrever o roteiro em inglês costuma dar um resultado mais fiel.</p>
+      </div>
+
+      <div class="ajustes" id="ajustes">
+        <div class="caixa" id="caixa-duracao">
+          <div class="caixa-titulo">Duração <strong id="duracao-rotulo">5s</strong></div>
+          <div class="segmentos" id="duracao-botoes">
+            <button data-valor="5">5</button><button data-valor="10">10</button><button data-valor="15">15</button><button data-valor="30">30</button>
+          </div>
+          <input type="range" id="duracao" min="4" max="30" value="5" aria-label="Duração em segundos">
+          <div class="extremos muted"><span>4s</span><span>30s</span></div>
+        </div>
+        <div class="caixa">
+          <div class="caixa-titulo">Qualidade <strong id="qualidade-rotulo">720p</strong></div>
+          <div class="segmentos" id="qualidade-botoes">
+            <button data-valor="480p">480p</button><button data-valor="720p">720p</button><button data-valor="1080p">1080p</button>
+          </div>
+          <p class="muted pequeno" id="qualidade-nota">Sem 4K: estes modelos vão até 1080p.</p>
+        </div>
+      </div>
+      <p class="aviso-rascunho" id="aviso-rascunho" hidden>Rascunho ligado: vai gerar em 480p com 5 segundos.</p>
+
+      <div class="caixa precos" id="precos" hidden>
+        <div class="caixa-titulo">Quanto cobra cada qualidade</div>
+        <table class="tabela-precos mono">
+          <thead><tr><th scope="col">Qualidade</th><th scope="col">por segundo</th><th scope="col" id="precos-cena">esta cena</th></tr></thead>
+          <tbody id="precos-linhas"></tbody>
+        </table>
+        <p class="muted pequeno precos-nota" id="precos-nota"></p>
+      </div>
+
+      <div class="linha-pilulas">
+        <label class="pilula-campo" id="campo-proporcao">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/></svg>
+          <select id="proporcao" aria-label="Proporção">
+            <option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option>
+            <option value="4:3">4:3</option><option value="3:4">3:4</option><option value="21:9">21:9</option>
+          </select>
+        </label>
+        <label class="pilula-campo" id="campo-audio"><input type="checkbox" id="audio" checked> Áudio</label>
+        <label class="pilula-campo"><input type="checkbox" id="rascunho"> Rascunho barato</label>
+      </div>
+
+      <div class="custo" id="custo">
+        <svg class="custo-icone" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+        <div>
+          <div class="muted pequeno" id="custo-rotulo">Estimativa</div>
+          <div class="custo-valor mono" id="custo-valor">—</div>
+          <div class="muted pequeno" id="custo-cobranca"></div>
+          <div class="muted pequeno" id="custo-depois"></div>
+          <div class="custo-motivos" id="custo-motivos"></div>
+        </div>
+      </div>
+
+      <button class="primario largo" id="gerar">GERAR</button>
+    </section>
+
+    <section class="palco">
+      <div class="painel player-caixa">
+        <video id="player" controls playsinline preload="metadata" hidden></video>
+        <div class="player-vazio" id="player-vazio">
+          <h3 id="vazio-titulo">CRIE SUA PRIMEIRA CENA</h3>
+          <p id="vazio-texto">Escolha um modo, envie sua imagem ou vídeo, escreva o roteiro e confira o preço antes de gerar.</p>
+          <ol id="vazio-passos"><li>Envie a imagem</li><li>Escreva o roteiro</li><li>Confirme o preço</li></ol>
+        </div>
+        <div class="chip-status" id="chip-status" hidden>
+          <span id="status-texto">Gerando…</span>
+          <div class="barra"><i></i></div>
+        </div>
+      </div>
+      <div class="painel fatias">
+        <h3 class="titulo-pequeno">FATIAS DA CENA</h3>
+        <div class="fatias-lista" id="fatias"></div>
+      </div>
+    </section>
+
+    <aside class="painel gastos" aria-label="Gastos">
+      <h2 class="titulo">GASTOS</h2>
+      <div class="numero-grande mono" id="gasto-hoje">—</div>
+      <div class="muted">gastos hoje</div>
+      <p class="tetos" id="tetos"></p>
+      <div class="grafico" id="grafico" aria-label="Gastos dos últimos 7 dias"></div>
+      <h3 class="titulo-pequeno">GERAÇÕES RECENTES</h3>
+      <ul class="lista-geracoes" id="lista-geracoes"></ul>
+      <p class="rodape muted">ⓘ Falhou ou foi bloqueado = não cobra</p>
+      <a class="link" href="https://console.higgsfield.ai" target="_blank" rel="noopener">Ver saldo real no console ↗</a>
+    </aside>
+  </main>
+
+  <div class="modal-fundo" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <button class="fechar" id="modal-fechar" aria-label="Fechar">×</button>
+      <h2 class="titulo" id="modal-titulo">CONFIRMAR GERAÇÃO</h2>
+      <dl class="resumo" id="modal-resumo"></dl>
+      <h3 class="titulo-pequeno">QUANTO CUSTA ESTA CENA EM CADA QUALIDADE</h3>
+      <div class="tabela-rolagem"><table class="tabela mono" id="modal-tabela"></table></div>
+      <p class="nota muted" id="modal-nota">Tabela aproximada pela fórmula da documentação. O valor do botão é o que vale.</p>
+      <p class="fonte" id="modal-fonte"></p>
+      <div class="saldo-linha">Gasto hoje <strong class="mono" id="modal-gasto"></strong> <span class="muted">→</span> com esta <strong class="mono" id="modal-depois"></strong></div>
+      <div class="avisos" id="modal-avisos"></div>
+      <details class="prompt-previa">
+        <summary>Prompt que vai para a IA</summary>
+        <pre id="modal-prompt"></pre>
+      </details>
+      <p class="info muted">ⓘ Falhou ou foi bloqueado pela moderação? Não é cobrado.</p>
+      <div class="acoes">
+        <button class="fantasma" id="modal-cancelar">Cancelar</button>
+        <button class="primario" id="modal-confirmar">CONFIRMAR</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/static/comum.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

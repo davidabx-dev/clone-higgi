@@ -1,0 +1,21 @@
+# Segredo: a chave da API fica só no computador.
+.env
+.env.local
+**/.env.local
+
+# Dados, uploads e vídeos gerados: grandes e particulares (ficam só no computador).
+cena/dados/
+cena/saidas/
+cena/dados-simulado/
+cena/saidas-simulado/
+
+# Pessoais: o repositório é público.
+Captura de tela*.png
+WhatsApp Video*.mp4
+
+# Temporários.
+__pycache__/
+*.pyc
+*.tmp
+*.lock
+*.log

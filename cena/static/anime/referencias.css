@@ -1,0 +1,64 @@
+#referencias { min-width: 0; border-top: 1px solid #2b2b36; padding-top: var(--espaco); }
+#referencias h2 { font-size: 14px; letter-spacing: 0; }
+#referencias .linha { gap: 6px; flex-wrap: wrap; }
+.ref-local { font-size: 11px; color: #9ee9ca; background: #18312d; border-radius: 6px; padding: 3px 7px; }
+.ref-faixa, #ref-miniaturas { display: flex; min-width: 0; gap: 8px; }
+.ref-faixa { margin-top: 9px; }
+#ref-miniaturas { position: relative; overflow-x: auto; scrollbar-width: thin; padding: 3px 0; }
+#ref-miniaturas button { position: relative; flex: none; width: 57px; height: 74px; background: #0a0911;
+  overflow: hidden; border-radius: 7px; border: 1px solid #4a455c; }
+#ref-miniaturas button:hover, #ref-miniaturas button:focus-visible { border-color: var(--lilas); outline-offset: -2px; }
+#ref-miniaturas img { width: 100%; height: 100%; object-fit: contain; }
+#ref-miniaturas span { position: absolute; bottom: 3px; left: 3px; font-size: 11px; border-radius: 4px;
+  color: white; background: #141120e6; padding: 1px 5px; }
+#ref-adicionar { border: 1px dashed #61537b; border-radius: 9px; color: #dac6fd; background: #211d2e;
+  flex: none; font-size: 12.5px; padding: 10px; gap: 6px; }
+#ref-miniaturas[hidden] + #ref-adicionar { width: 100%; }
+#ref-miniaturas:not([hidden]) + #ref-adicionar { flex-direction: column; min-width: 56px; margin-block: 3px; }
+#referencias.arrastando #ref-adicionar, #ref-adicionar:hover { background: #36294b; border-color: var(--lilas); }
+#ref-status, #ref-erro, #ref-acoes { margin: 8px 0 0; }
+#ref-revisao { color: #dec8ff; margin-top: 12px; }
+#m-so-refs { flex-shrink: 0; padding: 8px 12px; }
+
+/* As páginas continuam visíveis durante a escrita. */
+#ampliado.com-paginas { width: min(1280px, 96vw); max-height: 96dvh; }
+.com-paginas .texto-com-paginas { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  margin-top: 16px; gap: 20px; }
+#ref-leitor, .com-paginas .ref-escrita { min-width: 0; display: flex; flex-direction: column;
+  height: clamp(280px, 96dvh - 215px, 84dvh); gap: 10px; }
+.com-paginas #roteiro-grande { margin: 0; flex: 1; min-height: 120px; resize: none; }
+.ref-barra { gap: 6px; }
+.ref-barra .icone { font-size: 24px; line-height: 1; background: var(--fundo-campo); }
+.ref-barra .link { min-width: 78px; }
+#ref-lista { min-width: 0; flex: 1; padding: 0 9px; height: 34px; appearance: auto; }
+#ref-folha { display: flex; flex: 1; min-height: 0; overflow: auto; background: #090910;
+  border: 1px solid var(--borda); border-radius: 10px; overscroll-behavior: contain; }
+#ref-imagem { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; flex: none; }
+#ref-folha.largura #ref-imagem { height: auto; align-self: flex-start; cursor: zoom-out; }
+.ref-ferramentas { justify-content: start; gap: 16px; }
+#ref-remover { margin-left: auto; }
+#ref-externo { width: min(580px, 95vw); }
+#ref-externo p { margin-top: 12px; color: #c9c6d5; font-size: 13px; }
+#ref-externo .ajuda { font-size: 12px; color: var(--suave); }
+#ref-selecao { max-height: 30dvh; overflow: auto; margin-top: 14px; }
+#ref-selecao label { display: flex; align-items: center; gap: 10px; padding: 6px;
+  font-size: 13px; font-weight: 500; cursor: pointer; border-bottom: 1px solid var(--borda); }
+#ref-selecao label:has(:disabled) { opacity: .6; cursor: default; }
+#ref-selecao input { accent-color: var(--roxo); }
+#ref-selecao img { width: 38px; height: 46px; object-fit: contain; }
+#ref-selecao span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ref-selecao strong { font-size: 12px; color: var(--lilas); }
+#ref-roteiro { width: 100%; display: block; margin-top: 10px; font-size: 13px; color: #dedbe8;
+  background: #0d0c14; border: 1px solid var(--borda); border-radius: 9px; padding: 12px; }
+
+@media (max-width: 760px) {
+  .com-paginas .texto-com-paginas { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #ref-leitor { height: max(255px, 44dvh); gap: 7px; }
+  .com-paginas .ref-escrita { height: max(165px, 25dvh); gap: 6px; }
+  .com-paginas .ref-escrita .ajuda { font-size: 11px; }
+  #ref-externo .acoes .primario { font-size: 13px; padding: 9px 10px; }
+}
+@media (max-width: 420px) {
+  #referencias h2 { font-size: 13px; }
+  #ref-acoes .link { font-size: 12px; }
+}

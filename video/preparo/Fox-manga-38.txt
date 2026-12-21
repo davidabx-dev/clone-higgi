@@ -1,0 +1,46 @@
+FOX E SOUND OF SILENCE  •  GUIA EM PORTUGUÊS
+Um vídeo de 45 segundos  •  1080p  •  16:9  •  Anime 2D e 3D
+
+O texto para copiar está em video\Fox-Kling-45s.txt. No modo Reference, use as duas páginas originais da pasta img. Vincule cada nome com @ ao arquivo correspondente no seletor da plataforma. Este guia mostra a distribuição dos quadros ao longo da cena.
+
+Luta em anime 2D e 3D, 45 s, colorida, 1080p, 16:9, tela cheia. Use @Fox-01-Inicio e depois @Fox-02-Fim apenas como storyboard. Leia 19 quadros por página da esquerda para a direita, de cima para baixo. Ligue as 38 poses em ação contínua na mesma paisagem. Anime preparo, contato, recuo e recuperação. Sem páginas, molduras, tela dividida, texto, balões ou logos.
+
+Dois rivais humanos, três figuras distintas. Fox é musculoso, sem camisa, descalço, com cachos prateados, bigode fino, olho direito violeta, esquerdo ciano e calça preta ampla. O rival tem cachos escuros, barba curta, chapéu preto de aba larga com óculos de aros dourados, túnica escura e tiras cruzadas. Ele comanda e luta ao lado de Sound of Silence, seu Stand humanoide de armadura preta e prateada, olhos ciano e alto-falantes de aros dourados nos ombros.
+
+Desenhe rostos, corpos, tecidos e impactos à mão em 2D sakuga. Use 3D com cel shading na armadura, montanhas, destroços e volumes de energia. Unifique o traço, as sombras em dois tons e as texturas pintadas. Câmera em profundidade com paralaxe. Preserve os rostos durante os giros. Evite aparência de plástico e fotorrealismo.
+
+PÁGINA 1   •   Fox-01-Inicio.jpg
+
+
+00–03 s   |   Quadros 1–2. Punhos passam rente à lente. Fox se esquiva de um direto, prende o pulso e soca o tronco. O Stand desvia o golpe. Siga a rajada de socos, cotoveladas e joelhadas. Pés firmam, quadris giram, tecido ondula.
+
+03–06 s   |   Quadros 3–5. Os punhos colidem. Um quadro de impacto. Plano aberto, Fox à esquerda, o Stand à direita e o homem comandando atrás dele. A pressão abre uma cratera no basalto. A poeira revela os punhos unidos. Além dos trilhos, a encosta nevada do vulcão desce até a cidade à beira do rio.
+
+06–09 s   |   Quadro 6. O homem sinaliza. Seu Stand corta por um instante a audição de Fox, finta alto e acerta um chute lateral no abdômen. O som volta com força quando Fox atravessa duas agulhas de pedra.
+
+09–13 s   |   Quadros 7–8. Mergulhe atrás do Stand entre rochas girando. Um bloco passa rente à lente e ao fundo as montanhas deslizam devagar. O Stand o quebra com o ombro. Fox gira no ar e bloqueia o soco com os braços cruzados. A pressão rasga as nuvens.
+
+13–16 s   |   Quadros 9–10. Fox sorri. O homem vê a brecha, manda atacar alto e entra por baixo. O Stand dispara sobre o ombro dele.
+
+16–20 s   |   Quadro 11. Plano aberto. Fox segura o golpe baixo do homem pela esquerda. Com o outro braço protege a própria têmpora do soco do Stand pela direita. A câmera gira 360° em torno dos três. Fox salta sobre uma rasteira e gira num chute de calcanhar.
+
+20–23 s   |   Quadros 12–13. Três choques abrem crateras fumegantes na encosta. Fox pousa agachado, punhos baixos.
+
+23–26 s   |   Quadro 14. Fox se ergue gritando. O chão afunda, blocos flutuam em vários planos, nuvens espiralam. Siga um fragmento que inverte a queda rumo aos dedos dele.
+
+26–30 s   |   Quadros 15–19. O núcleo azul atrai os destroços em espiral. O vermelho os repele em pulsos. Fox de frente, braços abertos, azul à esquerda da tela e vermelho à direita. As cores iluminam seu rosto.
+
+PÁGINA 2   •   Fox-02-Fim.jpg
+
+
+30–34 s   |   Quadros 20–25. Fox aproxima as mãos. Fios azuis e vermelhos formam um vórtice violeta. Passe sob a esfera roxa crescente. Fox levita sob ela e sorri. Raios violetas refletem nos óculos do rival.
+
+34–37 s   |   Quadros 26–29. Fox lança para baixo a esfera que cobre o céu. O homem aponta os trilhos. Seu Stand arranca vigas de aço por magnetismo e monta um arco sobre os dois.
+
+37–40 s   |   Quadros 30–33. A esfera esmaga o arco. O Stand sustenta as vigas com as duas mãos. O homem se agacha ao lado. Braços tremem, vigas cedem, rebites voam. Vista aérea do chão desabando. O aço rompe.
+
+40–42 s   |   Quadros 34–37. Clarão no cume. Siga a esfera pela rocha até o magma. Fissuras sobem as encostas. Várias erupções simultâneas.
+
+42–45 s   |   Quadro 38. O cume explode. Recue até o panorama final da cidade, torres, ponte e rio. Raios violetas cortam as cinzas. Lava e ondas de choque descem as encostas. Os reflexos ondulam até o fim.
+
+Corte em movimento. Alterne velocidade extrema e impactos breves em câmera lenta. Preserve danos e trajetórias. Sincronize respiração, esforço, metal, ar, rochas, eletricidade, aço rangendo e trovões. Sem música ou diálogo.
