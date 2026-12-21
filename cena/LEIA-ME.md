@@ -31,7 +31,8 @@ Os arquivos dessa lista não entram na cotação nem na geração da CENA. Para 
 
 ## Colocar a sua chave (para gerar de verdade)
 
-1. Abra o arquivo `.env.local` (nesta pasta) no Bloco de Notas.
+1. Abra o arquivo `.env.local` (nesta pasta) no Bloco de Notas. Se ele não existir (por exemplo, depois de baixar
+   do GitHub), copie o `.env.example` e renomeie a cópia para `.env.local`.
 2. Na linha `HF_KEY=`, cole a sua chave do Higgsfield no formato `key_id:key_secret`
    (console.higgsfield.ai → API keys).
 3. Salve, feche a CENA e abra de novo.
